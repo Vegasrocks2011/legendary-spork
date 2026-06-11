@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Chemical Language of Life — Lesson Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Public+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F4EF;
+    --card-paper:#FBFBF8;
+    --ink:#1B1D24;
+    --ink-soft:#494C57;
+    --rule:#DCDBD1;
+    --rule-strong:#C7C6BA;
+    --label:#7E8178;
+    /* specimen accents */
+    --a-ant:#9E3B2E;
+    --a-bee:#BD841C;
+    --a-plant:#3F7A4B;
+    --a-vision:#5B4FB0;
+    --a-human:#B0596B;
+    --a-tree:#2F7E7C;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Public Sans",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+  .mono{font-family:"Spline Sans Mono",ui-monospace,monospace}
+  a{color:inherit}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.7rem clamp(1rem,4vw,2.4rem);
+    background:rgba(244,244,239,.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .topbar .brand{font-family:"Spline Sans Mono",monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--label)}
+  .topnav{display:flex;gap:.4rem;flex-wrap:wrap}
+  .topnav a{
+    font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
+    text-decoration:none;color:var(--ink-soft);padding:.3rem .55rem;border:1px solid var(--rule-strong);border-radius:2px;
+    transition:background .15s,color .15s;
+  }
+  .topnav a:hover{background:var(--ink);color:var(--paper)}
+  .printbtn{
+    font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--ink);color:var(--paper);border:none;border-radius:2px;padding:.42rem .8rem;cursor:pointer;
+  }
+  .printbtn:hover{opacity:.85}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1rem,4vw,2.4rem)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(2.4rem,7vw,5rem) 0 2.4rem}
+  .eyebrow{font-family:"Spline Sans Mono",monospace;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--label);margin-bottom:1.1rem}
+  .hero h1{font-size:clamp(2.6rem,7vw,5.1rem);font-weight:900;letter-spacing:-.02em;max-width:16ch}
+  .hero h1 em{font-style:italic;font-weight:400}
+  .hero .lede{font-size:clamp(1.05rem,2vw,1.28rem);color:var(--ink-soft);max-width:54ch;margin-top:1.4rem}
+  .meta-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+  .chip{font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.05em;border:1px solid var(--rule-strong);border-radius:2px;padding:.34rem .6rem;color:var(--ink-soft)}
+
+  /* ---------- threads ---------- */
+  .threads{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule-strong);border:1px solid var(--rule-strong);margin:2.4rem 0 1rem;border-radius:3px;overflow:hidden}
+  .thread{background:var(--card-paper);padding:1.3rem 1.2rem}
+  .thread .tnum{font-family:"Spline Sans Mono",monospace;font-size:.72rem;color:var(--label);letter-spacing:.1em}
+  .thread h3{font-size:1.18rem;margin:.5rem 0 .35rem}
+  .thread p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+  /* ---------- section frame ---------- */
+  .section{padding:2.6rem 0;border-top:1px solid var(--rule)}
+  .section-head{display:flex;align-items:baseline;gap:.9rem;margin-bottom:1.6rem}
+  .section-head .sk{font-family:"Spline Sans Mono",monospace;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
+  .section-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:600}
+
+  /* ---------- teacher kit ---------- */
+  .teach-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.4rem}
+  .panel{background:var(--card-paper);border:1px solid var(--rule-strong);border-radius:4px;padding:1.4rem 1.5rem}
+  .panel h3{font-size:1.3rem;margin-bottom:.2rem}
+  .panel .sub{font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--label);margin-bottom:.9rem}
+  .beat{display:grid;grid-template-columns:auto 1fr;gap:.8rem;padding:.6rem 0;border-top:1px dashed var(--rule-strong)}
+  .beat:first-of-type{border-top:none}
+  .beat .cue{font-family:"Spline Sans Mono",monospace;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--label);white-space:nowrap;padding-top:.18rem}
+  .beat p{margin:0;font-size:.95rem}
+  .say{border-left:3px solid var(--ink);padding:.35rem 0 .35rem .85rem;margin:.45rem 0;font-family:"Fraunces",serif;font-style:italic;font-size:1.02rem;color:var(--ink)}
+  .bigq{margin-top:1rem;background:var(--ink);color:var(--paper);padding:1rem 1.2rem;border-radius:4px}
+  .bigq .lbl{font-family:"Spline Sans Mono",monospace;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+  .bigq .q{font-family:"Fraunces",serif;font-size:1.35rem;margin-top:.3rem}
+
+  .runsheet{margin-top:1.4rem}
+  .lesson{background:var(--card-paper);border:1px solid var(--rule-strong);border-radius:4px;padding:1.2rem 1.4rem;margin-bottom:1rem}
+  .lesson .lh{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.7rem}
+  .lesson .lh .tag{font-family:"Spline Sans Mono",monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:.22rem .5rem;border-radius:2px}
+  .lesson .lh h4{font-size:1.15rem}
+  .steps{list-style:none;margin:0;padding:0}
+  .steps li{display:grid;grid-template-columns:3.6rem 1fr;gap:.7rem;padding:.4rem 0;border-top:1px dashed var(--rule);font-size:.93rem}
+  .steps li:first-child{border-top:none}
+  .steps .t{font-family:"Spline Sans Mono",monospace;font-size:.74rem;color:var(--a-ant);font-weight:500}
+  .note{font-size:.86rem;color:var(--ink-soft);background:#EFEEE6;border:1px solid var(--rule-strong);border-radius:4px;padding:.9rem 1.1rem;margin-top:1rem}
+  .note b{color:var(--ink)}
+
+  /* ---------- card index ---------- */
+  .cardindex{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:.4rem}
+  .ix{display:block;text-decoration:none;border:1px solid var(--rule-strong);border-left:5px solid var(--ax);border-radius:3px;padding:.85rem .95rem;background:var(--card-paper);transition:transform .12s}
+  .ix:hover{transform:translateY(-2px)}
+  .ix .ixn{font-family:"Spline Sans Mono",monospace;font-size:.66rem;color:var(--ax);letter-spacing:.08em}
+  .ix h4{font-size:1.04rem;margin:.25rem 0 .2rem;color:var(--ink)}
+  .ix p{margin:0;font-size:.78rem;color:var(--label);font-family:"Spline Sans Mono",monospace;letter-spacing:.02em}
+
+  /* ---------- resource cards ---------- */
+  .card{
+    --ax:var(--ink);
+    background:var(--card-paper);
+    border:1px solid var(--rule-strong);
+    border-top:6px solid var(--ax);
+    border-radius:4px;
+    padding:1.6rem clamp(1.2rem,3vw,2rem) 1.8rem;
+    margin:1.4rem 0;
+  }
+  .card-top{display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:start}
+  .card-id{font-family:"Spline Sans Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ax);font-weight:600}
+  .card h3{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:600;margin:.35rem 0 .55rem;max-width:20ch}
+  .hook{font-family:"Fraunces",serif;font-style:italic;font-size:clamp(1.05rem,2.1vw,1.28rem);color:var(--ink);max-width:50ch;line-height:1.32}
+  .sketch{width:170px;height:140px;flex:none}
+  .sketch svg{width:100%;height:100%;overflow:visible}
+  .moltag{margin-top:.5rem;text-align:center}
+  .moltag .mn{font-size:.86rem;font-weight:600;display:block}
+  .moltag .mf{font-family:"Spline Sans Mono",monospace;font-size:.74rem;color:var(--ink-soft)}
+
+  .card-body{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.6rem;margin-top:1.4rem}
+  .block{min-width:0}
+  .block .bk{font-family:"Spline Sans Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ax);margin-bottom:.45rem;font-weight:600}
+  .block p{margin:0 0 .5rem;font-size:.93rem}
+  .block p:last-child{margin-bottom:0}
+  .qlist{margin:0;padding-left:1.1rem}
+  .qlist li{font-size:.93rem;margin-bottom:.4rem}
+
+  .teachback{grid-column:1/-1;border:1px dashed var(--ax);border-radius:4px;padding:1rem 1.1rem;margin-top:.2rem;background:#FFFFFF}
+  .teachback .tbh{font-family:"Spline Sans Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ax);font-weight:600;margin-bottom:.7rem}
+  .tbgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .field{border:1px solid var(--rule-strong);border-radius:3px;padding:.5rem .65rem;min-height:3.1rem}
+  .field .fl{font-family:"Spline Sans Mono",monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--label)}
+  .field .line{border-bottom:1px solid var(--rule);height:1.05rem;margin-top:.5rem}
+
+  .card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;margin-top:1.3rem;padding-top:.9rem;border-top:1px solid var(--rule)}
+  .thread-tag{font-family:"Spline Sans Mono",monospace;font-size:.68rem;letter-spacing:.05em;color:var(--ax);border:1px solid var(--ax);border-radius:20px;padding:.28rem .7rem}
+  .clip{font-size:.86rem;color:var(--ink-soft)}
+  .clip .cl{font-family:"Spline Sans Mono",monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--label);display:block;margin-bottom:.1rem}
+  .clip a{color:var(--ax);font-weight:600}
+
+  /* card accent classes */
+  .c-ant{--ax:var(--a-ant)} .c-bee{--ax:var(--a-bee)} .c-plant{--ax:var(--a-plant)}
+  .c-vision{--ax:var(--a-vision)} .c-human{--ax:var(--a-human)} .c-tree{--ax:var(--a-tree)}
+  .ix.c-ant{--ax:var(--a-ant)} /* ensures left border picks up */
+
+  /* ---------- capture grid ---------- */
+  .gridcap{width:100%;border-collapse:collapse;font-size:.86rem;background:var(--card-paper);border:1px solid var(--rule-strong)}
+  .gridcap th,.gridcap td{border:1px solid var(--rule-strong);padding:.6rem .7rem;vertical-align:top;text-align:left}
+  .gridcap thead th{font-family:"Spline Sans Mono",monospace;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:#EDECE4}
+  .gridcap td.cardname{font-weight:600}
+  .gridcap td.cardname span{display:block;font-family:"Spline Sans Mono",monospace;font-size:.62rem;font-weight:400;color:var(--label)}
+  .gridcap .fillrow td{height:3.2rem}
+  .pattern-box{margin-top:1.1rem;border:1px solid var(--rule-strong);border-left:5px solid var(--ink);border-radius:3px;padding:1rem 1.2rem;background:var(--card-paper)}
+  .pattern-box .pl{font-family:"Spline Sans Mono",monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+  .pattern-box .pline{border-bottom:1px solid var(--rule);height:1.3rem;margin-top:.8rem}
+
+  footer{padding:2.4rem 0 3rem;border-top:1px solid var(--rule);color:var(--label);font-family:"Spline Sans Mono",monospace;font-size:.72rem;letter-spacing:.06em}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:760px){
+    .threads{grid-template-columns:1fr}
+    .teach-grid{grid-template-columns:1fr}
+    .cardindex{grid-template-columns:1fr}
+    .card-top{grid-template-columns:1fr}
+    .sketch{width:140px;height:120px}
+    .card-body{grid-template-columns:1fr}
+    .tbgrid{grid-template-columns:1fr}
+    .gridcap{font-size:.78rem}
+  }
+
+  /* ---------- accessibility ---------- */
+  a:focus-visible,button:focus-visible{outline:2px solid var(--a-vision);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+  /* ---------- print ---------- */
+  @media print{
+    :root{--paper:#fff;--card-paper:#fff}
+    body{font-size:11pt;background:#fff}
+    .topbar,.no-print,.cardindex,.hero .meta-row{display:none!important}
+    .wrap{max-width:none;padding:0}
+    .hero{padding:0 0 .6rem}
+    .hero h1{font-size:30pt}
+    .section{padding:.4rem 0;border-top:none}
+    .teach-grid{grid-template-columns:1fr}
+    .panel,.lesson,.note,.card,.gridcap,.pattern-box{break-inside:avoid}
+    .teacher-kit{page-break-after:always}
+    .card{page-break-before:always;border:1.5pt solid #333;border-top:6pt solid var(--ax);margin:0}
+    .grid-section{page-break-before:always}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    a{text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar no-print">
+  <span class="brand">Chemistry&nbsp;for&nbsp;Bio · Lesson&nbsp;01</span>
+  <nav class="topnav">
+    <a href="#teacher">Teacher kit</a>
+    <a href="#cards">Cards</a>
+    <a href="#grid">Capture grid</a>
+  </nav>
+  <button class="printbtn" onclick="window.print()">Print / PDF</button>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">A Level Biology · The Chemistry of Life · Opening lesson</div>
+    <h1>Life is chemistry <em>talking to itself.</em></h1>
+    <p class="lede">Six true stories where a single molecule carries a message, flips a switch, or fools a crowd — and two where a beautiful claim doesn't survive the evidence. You'll each become the expert on one, then teach it to your team.</p>
+    <div class="meta-row">
+      <span class="chip">Jigsaw · 2 lessons</span>
+      <span class="chip">6 expert cards</span>
+      <span class="chip">Home groups of 6</span>
+      <span class="chip">Hook · research · teach-back</span>
+    </div>
+
+    <div class="threads">
+      <div class="thread">
+        <div class="tnum">THREAD 01</div>
+        <h3>Molecule = message</h3>
+        <p>A specific structure carries specific information. Change the molecule, change the meaning.</p>
+      </div>
+      <div class="thread">
+        <div class="tnum">THREAD 02</div>
+        <h3>Structure = switch</h3>
+        <p>Same atoms, rearranged, give opposite outcomes. Shape isn't a detail — it's the mechanism.</p>
+      </div>
+      <div class="thread">
+        <div class="tnum">THREAD 03</div>
+        <h3>Hype vs evidence</h3>
+        <p>The most magical claim is often the least proven. Hold a lovely story to the same standard as a dull one.</p>
+      </div>
+    </div>
+    <p class="lede" style="font-size:.95rem;margin-top:1rem">Students supply the pieces. You reveal the pattern.</p>
+  </header>
+
+  <!-- TEACHER KIT -->
+  <section class="section teacher-kit" id="teacher">
+    <div class="section-head"><span class="sk">For the teacher</span><h2>Hook script &amp; run-sheet</h2></div>
+
+    <div class="teach-grid">
+      <div class="panel">
+        <h3>The hook</h3>
+        <div class="sub">You deliver this — ~10 min, no slides needed</div>
+
+        <div class="beat">
+          <span class="cue">Optional<br>cold open</span>
+          <p>One line of Carl Sagan — search <em>"we are made of star stuff"</em> (≈1 min) — or the 4½-min ACS <em>Reactions</em> clip <em>"Why is carbon the key to life?"</em> Sets the stardust → carbon → life arc before you touch a molecule.</p>
+        </div>
+
+        <div class="beat">
+          <span class="cue">Demo</span>
+          <p>If you can get spearmint and caraway (or two carvone samples): same molecule, mirror images, two completely different smells. Pass them round. "Your nose just told two identical formulas apart. Hold that thought."</p>
+        </div>
+
+        <div class="beat">
+          <span class="cue">The story</span>
+          <p>Tell the ant graveyard story live. When an ant dies, its body slowly releases one oily molecule — oleic acid. To the colony, that smell <em>means</em> death, and workers carry the corpse to the rubbish pile.</p>
+          <div class="say">"E.O. Wilson dabbed a tiny bit of that molecule onto a living, healthy ant. The others picked it up — legs kicking, very much alive — and carried it off to the graveyard. It walked back. They carried it off again. Over and over, until it cleaned itself. One molecule overrode everything the ant knew."</div>
+        </div>
+
+        <div class="beat">
+          <span class="cue">Turn</span>
+          <p>"No words. No brain doing the maths. Just a molecule, and a meaning. That's not a party trick — that's how a lot of life actually runs."</p>
+        </div>
+
+        <div class="bigq">
+          <div class="lbl">Put this on the board for the whole jigsaw</div>
+          <div class="q">Is life just chemistry talking to itself?</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="runsheet">
+          <div class="lesson">
+            <div class="lh"><span class="tag">Lesson 1</span><h4>Become the expert</h4></div>
+            <ul class="steps">
+              <li><span class="t">0–10</span><span>Hook (above). Land the big question.</span></li>
+              <li><span class="t">10–15</span><span>Form <b>home groups of 6</b>. Each member takes a number 1–6 = their card.</span></li>
+              <li><span class="t">15–45</span><span>Split into <b>expert groups</b> by number — all the 1s study the Ant card together, all the 2s the Bee card, and so on. Read, crack the questions, fill the <b>teach-back box</b>, watch the clip.</span></li>
+              <li><span class="t">45–55</span><span>Experts rehearse a tight 2–3 min teach-back. Exit ticket: one sentence on their molecule.</span></li>
+            </ul>
+          </div>
+          <div class="lesson">
+            <div class="lh"><span class="tag">Lesson 2</span><h4>Teach &amp; synthesise</h4></div>
+            <ul class="steps">
+              <li><span class="t">0–5</span><span>Recap the big question. Experts regroup into their <b>home groups</b>.</span></li>
+              <li><span class="t">5–35</span><span>Each expert teaches their card to their team. Everyone completes the <b>capture grid</b> as they listen.</span></li>
+              <li><span class="t">35–45</span><span><b>You</b> pull the threads together: molecule = message · structure = switch · hype vs evidence. The reveal they couldn't see from inside one card.</span></li>
+              <li><span class="t">45–55</span><span>Plenary debate on the big question. Where does "communication" stop and "chemistry" start?</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note">
+          <b>Two things to watch.</b> Hand the two sceptical cards — <b>05 Human pheromones</b> and <b>06 Wood-wide web</b> — to your more confident students; "the evidence doesn't back the hype" is harder to teach than a tidy mechanism. And if your class isn't a clean multiple of six, double up a card or run two experts on the busiest ones rather than leaving a gap.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section class="section" id="cards">
+    <div class="section-head"><span class="sk">The six expert cards</span><h2>Chemical messages</h2></div>
+
+    <div class="cardindex no-print">
+      <a class="ix c-ant" href="#card1"><div class="ixn">CARD 01</div><h4>The death pheromone</h4><p>Ants · oleic acid</p></a>
+      <a class="ix c-bee" href="#card2"><div class="ixn">CARD 02</div><h4>The alarm that smells of bananas</h4><p>Bees · isoamyl acetate</p></a>
+      <a class="ix c-plant" href="#card3"><div class="ixn">CARD 03</div><h4>The cry for help</h4><p>Plants · green-leaf volatiles</p></a>
+      <a class="ix c-vision" href="#card4"><div class="ixn">CARD 04</div><h4>The switch made of light</h4><p>Vision · cis–trans retinal</p></a>
+      <a class="ix c-human" href="#card5"><div class="ixn">CARD 05</div><h4>The love molecule that wasn't</h4><p>Humans · the real lead</p></a>
+      <a class="ix c-tree" href="#card6"><div class="ixn">CARD 06</div><h4>A story on trial</h4><p>Trees · the wood-wide web</p></a>
+    </div>
+
+    <!-- CARD 1 — ANTS -->
+    <article class="card c-ant" id="card1">
+      <div class="card-top">
+        <div>
+          <div class="card-id">Card 01 · Ants</div>
+          <h3>The death pheromone</h3>
+          <p class="hook">A dab of one oily molecule, and a living, kicking ant is carried off to the graveyard — again and again — until it scrubs itself clean.</p>
+        </div>
+        <div class="sketch" aria-hidden="true">
+          <!-- oleic acid: kinked (cis) chain + COOH -->
+          <svg viewBox="0 0 200 150">
+            <polyline points="14,86 34,72 54,86 74,72 94,86 108,70" fill="none" stroke="var(--a-ant)" stroke-width="2.4"/>
+            <line x1="100" y1="64" x2="116" y2="76" stroke="var(--a-ant)" stroke-width="2.4"/>
+            <line x1="104" y1="60" x2="120" y2="72" stroke="var(--a-ant)" stroke-width="2.4"/>
+            <polyline points="116,76 130,92 150,78 170,92 184,80" fill="none" stroke="var(--a-ant)" stroke-width="2.4"/>
+            <circle cx="14" cy="86" r="3" fill="var(--a-ant)"/>
+            <text x="6" y="104" font-family="Spline Sans Mono" font-size="9" fill="var(--a-ant)">HOOC</text>
+            <text x="92" y="50" font-family="Spline Sans Mono" font-size="8.5" fill="var(--a-ant)">cis C=C</text>
+            <path d="M86 116 q14 -10 28 0" fill="none" stroke="var(--a-ant)" stroke-width="1" stroke-dasharray="2 2"/>
+            <text x="70" y="132" font-family="Spline Sans Mono" font-size="8" fill="#7E8178">the kink is the point</text>
+          </svg>
+          <div class="moltag">
+            <span class="mn">Oleic acid</span>
+            <span class="mf">C₁₈H₃₄O₂</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="block">
+          <div class="bk">How it works</div>
+          <p>When an ant dies, its body slowly leaks <b>oleic acid</b> as it breaks down. Nestmates read that smell as "dead" and haul the corpse to the refuse pile — a behaviour called <i>necrophoresis</i>. Wilson proved the molecule <i>is</i> the message: paint it on a living ant and it gets binned alive.</p>
+          <p>The food trails work differently. They're made in the <b>Dufour's gland</b> at the sting end, switched on by a hormone (<span class="mono">PBAN</span>), and laid by dragging the extruded sting — more dragging for richer food. Being volatile, a trail <b>self-erases</b> once foragers stop topping it up.</p>
+        </div>
+        <div class="block">
+          <div class="bk">The catch</div>
+          <p>One molecule overrides an entire animal's behaviour — and a different gland sends a different "word." The colony runs a whole vocabulary with no language at all.</p>
+          <div class="bk" style="margin-top:.9rem">Crack these</div>
+          <ol class="qlist">
+            <li>Why is it useful that the death cue is a <i>decay product</i> rather than something ants make on purpose?</li>
+            <li>Why is a self-erasing trail cleverer than a permanent one?</li>
+            <li>Same molecule = a death cue in ants, bees <i>and</i> termites. What does that tell you?</li>
+          </ol>
+        </div>
+
+        <div class="teachback">
+          <div class="tbh">Teach it back — fill this before you present</div>
+          <div class="tbgrid">
+            <div class="field"><span class="fl">The wow fact</span><div class="line"></div></div>
+            <div class="field"><span class="fl">The molecule + what it does</span><div class="line"></div></div>
+            <div class="field"><span class="fl">How the mechanism works</span><div class="line"></div></div>
+            <div class="field"><span class="fl">The catch / a question for the class</span><div class="line"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="thread-tag">Thread 01 · molecule = message</span>
+        <div class="clip"><span class="cl">Go deeper</span>E.O. Wilson, <a href="https://www.britannica.com/video/193428">"How ants determine the death of another ant"</a> (≈2 min)</div>
+      </div>
+    </article>
+
+    <!-- CARD 2 — BEES -->
+    <article class="card c-bee" id="card2">
+      <div class="card-top">
+        <div>
+          <div class="card-id">Card 02 · Bees</div>
+          <h3>The alarm that smells of bananas</h3>
+          <p class="hook">Squash a honeybee near the hive and the air smells of bananas — and to every bee around, that smell is an order to attack.</p>
+        </div>
+        <div class="sketch" aria-hidden="true">
+          <!-- isoamyl acetate: ester + branched chain -->
+          <svg viewBox="0 0 200 150">
+            <polyline points="150,40 168,52 168,74" fill="none" stroke="var(--a-bee)" stroke-width="2.4"/>
+            <polyline points="168,52 150,64" fill="none" stroke="var(--a-bee)" stroke-width="2.4"/>
+            <line x1="150" y1="64" x2="120" y2="64" stroke="var(--a-bee)" stroke-width="2.4"/>
+            <line x1="120" y1="64" x2="104" y2="48" stroke="var(--a-bee)" stroke-width="2.4"/>
+            <line x1="120" y1="64" x2="104" y2="80" stroke="var(--a-bee)" stroke-width="2.4"/>
+            <line x1="100" y1="44" x2="116" y2="44" stroke="var(--a-bee)" stroke-width="2.4"/>
+            <text x="86" y="40" font-family="Spline Sans Mono" font-size="9" fill="var(--a-bee)">O</text>
+            <line x1="104" y1="80" x2="74" y2="80" stroke="var(--a-bee)" stroke-width="2.4"/>
+            <text x="60" y="84" font-family="Spline Sans Mono" font-size="9" fill="var(--a-bee)">O</text>
+            <line x1="74" y1="80" x2="56" y2="68" stroke="var(--a-bee)" stroke-width="2.4"/>
+            <text x="40" y="124" font-family="Spline Sans Mono" font-size="8" fill="#7E8178">an ester = the banana note</text>
+          </svg>
+          <div class="moltag">
+            <span class="mn">Isoamyl acetate</span>
+            <span class="mf">C₇H₁₄O₂</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="block">
+          <div class="bk">How it works</div>
+          <p>A bee's sting releases <b>isoamyl acetate</b> — an ester that smells distinctly of banana. It recruits guard bees and marks <i>where</i> to sting: the stronger the scent, the more defenders pile onto the same spot.</p>
+          <p>It's one word in a chemical language. The queen's <b>mandibular pheromone</b> keeps the colony calm and switches off workers' egg-laying; the <b>Nasonov</b> pheromone, fanned from the abdomen, means "this way home." Different blends, different orders.</p>
+        </div>
+        <div class="block">
+          <div class="bk">The catch</div>
+          <p>Tens of thousands of bees coordinate with no leader giving instructions — just small, specific molecules, each meaning one thing. (And oleic acid does the death-cue job here too.)</p>
+          <div class="bk" style="margin-top:.9rem">Crack these</div>
+          <ol class="qlist">
+            <li>Why is it an advantage for an alarm signal to be volatile and short-lived?</li>
+            <li>How does <i>concentration</i> let one molecule carry more than one instruction?</li>
+            <li>Why would it help the colony for the queen's scent to switch off worker reproduction?</li>
+          </ol>
+        </div>
+
+        <div class="teachback">
+          <div class="tbh">Teach it back — fill this before you present</div>
+          <div class="tbgrid">
+            <div class="field"><span class="fl">The wow fact</span><div class="line"></div></div>
+            <div class="field"><span class="fl">The molecule + what it does</span><div class="line"></div></div>
+            <div class="field"><span class="fl">How the mechanism works</span><div class="line"></div></div>
+            <div class="field"><span class="fl">The catch / a question for the class</span><div class="line"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="thread-tag">Thread 01 · molecule = message</span>
+        <div class="clip"><span class="cl">Go deeper</span>TED-Ed, <a href="https://ed.ted.com/lessons/inside-the-ant-colony-deborah-m-gordon">"Inside the ant colony"</a> for social-insect signalling — then try the banana demo yourself</div>
+      </div>
+    </article>
+
+    <!-- CARD 3 — PLANTS -->
+    <article class="card c-plant" id="card3">
+      <div class="card-top">
+        <div>
+          <div class="card-id">Card 03 · Plants</div>
+          <h3>The cry for help</h3>
+          <p class="hook">The smell of cut grass is a wounded plant raising the alarm — and calling in hired assassins to kill whatever's eating it.</p>
+        </div>
+        <div class="sketch" aria-hidden="true">
+          <!-- leaf releasing volatiles -->
+          <svg viewBox="0 0 200 150">
+            <path d="M70 120 C70 70 110 50 150 46 C140 86 110 116 70 120 Z" fill="none" stroke="var(--a-plant)" stroke-width="2.4"/>
+            <path d="M70 120 C92 100 120 76 150 46" fill="none" stroke="var(--a-plant)" stroke-width="1.6"/>
+            <line x1="70" y1="120" x2="64" y2="134" stroke="var(--a-plant)" stroke-width="2.4"/>
+            <g stroke="var(--a-plant)" stroke-width="1.6" fill="none" opacity=".85">
+              <path d="M120 44 q6 -12 0 -22"/>
+              <path d="M134 40 q8 -12 2 -24"/>
+              <path d="M148 38 q6 -10 1 -20"/>
+            </g>
+            <circle cx="120" cy="20" r="2" fill="var(--a-plant)"/>
+            <circle cx="136" cy="15" r="2" fill="var(--a-plant)"/>
+            <circle cx="149" cy="17" r="2" fill="var(--a-plant)"/>
+            <text x="44" y="146" font-family="Spline Sans Mono" font-size="8" fill="#7E8178">wound → airborne signal</text>
+          </svg>
+          <div class="moltag">
+            <span class="mn">Green-leaf volatiles</span>
+            <span class="mf">+ methyl jasmonate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="block">
+          <div class="bk">How it works</div>
+          <p>Bitten by a caterpillar, a plant releases a <b>blend of volatiles</b> — the small "green-leaf" molecules you smell in cut grass, plus terpenes and methyl salicylate. Nearby leaves and neighbouring plants detect it and <b>pre-arm</b> their defences.</p>
+          <p>The showstopper: the blend <b>attracts parasitic wasps</b> that lay eggs inside the caterpillar — the plant's "cry for help." Inside, the hormone <b>jasmonic acid</b> switches on the defence genes.</p>
+        </div>
+        <div class="block">
+          <div class="bk">The catch</div>
+          <p>The blend is <b>specific to the attacker</b> — and even the time of day — so receivers can read <i>what</i> is feeding from the chemistry alone. A rooted, brainless organism sends a detailed, addressed message.</p>
+          <div class="bk" style="margin-top:.9rem">Crack these</div>
+          <ol class="qlist">
+            <li>How can a plant "describe" its attacker with no brain and no nerves?</li>
+            <li>Why is recruiting a wasp better defence than simply making poison?</li>
+            <li>If neighbours can "eavesdrop," who really benefits from the signal?</li>
+          </ol>
+        </div>
+
+        <div class="teachback">
+          <div class="tbh">Teach it back — fill this before you present</div>
+          <div class="tbgrid">
+            <div class="field"><span class="fl">The wow fact</span><div class="line"></div></div>
+            <div class="field"><span class="fl">The molecule + what it does</span><div class="line"></div></div>
+            <div class="field"><span class="fl">How the mechanism works</span><div class="line"></div></div>
+            <div class="field"><span class="fl">The catch / a question for the class</span><div class="line"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="thread-tag">Thread 01 · molecule = message</span>
+        <div class="clip"><span class="cl">Go deeper</span>Search <a href="https://www.youtube.com/results?search_query=plants+cry+for+help+parasitic+wasp">"plants cry for help parasitic wasp"</a> (KQED Deep Look has a good one)</div>
+      </div>
+    </article>
+
+    <!-- CARD 4 — VISION / ISOMERISM -->
+    <article class="card c-vision" id="card4">
+      <div class="card-top">
+        <div>
+          <div class="card-id">Card 04 · Vision &amp; isomerism</div>
+          <h3>The switch made of light</h3>
+          <p class="hook">Everything you have ever seen began as one molecule bending from one shape into its twin. Same atoms — different arrangement — opposite outcome.</p>
+        </div>
+        <div class="sketch" aria-hidden="true">
+          <!-- retinal cis -> trans -->
+          <svg viewBox="0 0 200 150">
+            <polyline points="16,52 28,44 40,52 52,44 60,54" fill="none" stroke="var(--a-vision)" stroke-width="2.2"/>
+            <polyline points="60,54 50,66 62,74" fill="none" stroke="var(--a-vision)" stroke-width="2.2"/>
+            <text x="12" y="40" font-family="Spline Sans Mono" font-size="8" fill="var(--a-vision)">11-cis</text>
+            <g stroke="var(--a-vision)" fill="none" stroke-width="1.4">
+              <line x1="78" y1="60" x2="104" y2="60"/>
+              <polyline points="98,55 104,60 98,65"/>
+            </g>
+            <circle cx="91" cy="42" r="6" fill="none" stroke="var(--a-vision)" stroke-width="1.4"/>
+            <g stroke="var(--a-vision)" stroke-width="1">
+              <line x1="91" y1="33" x2="91" y2="28"/><line x1="91" y1="56" x2="91" y2="51"/>
+              <line x1="82" y1="42" x2="77" y2="42"/><line x1="105" y1="42" x2="100" y2="42"/>
+            </g>
+            <text x="80" y="78" font-family="Spline Sans Mono" font-size="8" fill="var(--a-vision)">photon</text>
+            <polyline points="118,60 130,52 142,60 154,52 166,60 178,52 188,60" fill="none" stroke="var(--a-vision)" stroke-width="2.2"/>
+            <text x="120" y="44" font-family="Spline Sans Mono" font-size="8" fill="var(--a-vision)">all-trans</text>
+            <text x="36" y="120" font-family="Spline Sans Mono" font-size="8" fill="#7E8178">bend → signal → "seeing"</text>
+          </svg>
+          <div class="moltag">
+            <span class="mn">Retinal</span>
+            <span class="mf">11-cis ⇄ all-trans</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="block">
+          <div class="bk">How it works</div>
+          <p>In your eye, <b>11-cis-retinal</b> sits inside the protein opsin (together = rhodopsin). A <b>photon</b> hits it and the <i>only</i> chemical event is a flip from the <b>cis</b> isomer to <b>all-trans</b>. That shape change activates rhodopsin and fires the signal cascade that becomes a nerve impulse. Isomerism literally turns vision on.</p>
+          <p>Two more: polymerise <b>α-glucose</b> and you get starch — food you can digest; polymerise <b>β-glucose</b> and you get cellulose — fibre you can't. One isomeric flip = food vs wood.</p>
+        </div>
+        <div class="block">
+          <div class="bk">The catch</div>
+          <p>Mirror-image isomers can smell different — one carvone is spearmint, its twin is caraway — because your receptors are themselves chiral. In many pheromones the "wrong" mirror image switches the signal <i>off</i>. Structure isn't a detail; it's the switch.</p>
+          <div class="bk" style="margin-top:.9rem">Crack these</div>
+          <ol class="qlist">
+            <li>Why is a <i>shape-change</i> a smart way to detect a photon?</li>
+            <li>Same formula — why does β-glucose build wood you can't digest?</li>
+            <li>If two molecules are mirror images, why can a nose tell them apart?</li>
+          </ol>
+        </div>
+
+        <div class="teachback">
+          <div class="tbh">Teach it back — fill this before you present</div>
+          <div class="tbgrid">
+            <div class="field"><span class="fl">The wow fact</span><div class="line"></div></div>
+            <div class="field"><span class="fl">The molecule + what it does</span><div class="line"></div></div>
+            <div class="field"><span class="fl">How the mechanism works</span><div class="line"></div></div>
+            <div class="field"><span class="fl">The catch / a question for the class</span><div class="line"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="thread-tag">Thread 02 · structure = switch</span>
+        <div class="clip"><span class="cl">Go deeper</span>Search <a href="https://www.youtube.com/results?search_query=retinal+cis+trans+isomerization+vision+animation">"retinal cis-trans isomerisation vision animation"</a></div>
+      </div>
+    </article>
+
+    <!-- CARD 5 — HUMAN PHEROMONES -->
+    <article class="card c-human" id="card5">
+      <div class="card-top">
+        <div>
+          <div class="card-id">Card 05 · Humans</div>
+          <h3>The love molecule that wasn't</h3>
+          <p class="hook">The irresistible "pheromone" in your sweat, sold in a bottle? Almost certainly fiction. The real human-pheromone lead is far stranger — and it isn't about sex at all.</p>
+        </div>
+        <div class="sketch" aria-hidden="true">
+          <!-- steroid skeleton + ? -->
+          <svg viewBox="0 0 200 150">
+            <g fill="none" stroke="var(--a-human)" stroke-width="2.2">
+              <polygon points="40,86 40,64 58,53 76,64 76,86 58,97"/>
+              <polygon points="76,64 76,86 94,97 112,86 112,64 94,53"/>
+              <polygon points="112,64 112,86 130,97 148,86 148,64 130,53"/>
+              <polygon points="148,64 168,58 178,74 162,86 148,76"/>
+            </g>
+            <text x="150" y="34" font-family="Fraunces" font-size="30" font-style="italic" fill="var(--a-human)">?</text>
+            <text x="34" y="120" font-family="Spline Sans Mono" font-size="8" fill="#7E8178">a "pheromone" with no proof</text>
+          </svg>
+          <div class="moltag">
+            <span class="mn">Androstadienone &amp; co.</span>
+            <span class="mf">claim &gt; evidence</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="block">
+          <div class="bk">How it works — or doesn't</div>
+          <p>Four steroids (androstenone, androstenol, androstadienone, estratetraenol) are sold as "human pheromones." Tested properly, the evidence collapses — small samples, false positives, publication bias. One zoologist calls it <b>bad science done by good scientists</b>. We also lack a working <b>vomeronasal organ</b>, the kit most mammals use to detect pheromones.</p>
+          <p>The strong lead is unexpected: secretions from a lactating mother's <b>areolar glands</b> make <i>any</i> newborn turn, root and suckle — even another mother's baby. A universal, automatic response: the signature of a real pheromone.</p>
+        </div>
+        <div class="block">
+          <div class="bk">The catch</div>
+          <p>The hyped version is myth; the real biology is subtler and better-evidenced. And body odour <i>does</i> change at puberty — the molecules are real, the love-potion marketing isn't.</p>
+          <div class="bk" style="margin-top:.9rem">Crack these</div>
+          <ol class="qlist">
+            <li>What would actually <i>prove</i> a molecule is a human pheromone?</li>
+            <li>Why is "any baby responds to any mother" such powerful evidence?</li>
+            <li>Why might a true human pheromone be a mother–baby signal, not a sexual one?</li>
+          </ol>
+        </div>
+
+        <div class="teachback">
+          <div class="tbh">Teach it back — fill this before you present</div>
+          <div class="tbgrid">
+            <div class="field"><span class="fl">The wow fact (or myth-bust)</span><div class="line"></div></div>
+            <div class="field"><span class="fl">The molecule + the claim</span><div class="line"></div></div>
+            <div class="field"><span class="fl">What the evidence really shows</span><div class="line"></div></div>
+            <div class="field"><span class="fl">The catch / a question for the class</span><div class="line"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="thread-tag">Thread 03 · hype vs evidence</span>
+        <div class="clip"><span class="cl">Go deeper</span>Tristram Wyatt, TED: <a href="https://www.youtube.com/watch?v=f-Oupk_4VVo">"The smelly mystery of the human pheromone"</a> — clip 3–4 min</div>
+      </div>
+    </article>
+
+    <!-- CARD 6 — WOOD WIDE WEB -->
+    <article class="card c-tree" id="card6">
+      <div class="card-top">
+        <div>
+          <div class="card-id">Card 06 · Trees</div>
+          <h3>A story on trial</h3>
+          <p class="hook">Do trees nurse their young and warn each other through a secret underground internet? The fungi are real. The "internet" may be a fairy tale.</p>
+        </div>
+        <div class="sketch" aria-hidden="true">
+          <!-- two trees + fungal network + dashed uncertain link -->
+          <svg viewBox="0 0 200 150">
+            <g stroke="var(--a-tree)" stroke-width="2.2" fill="none">
+              <line x1="46" y1="40" x2="46" y2="92"/>
+              <circle cx="46" cy="32" r="12"/>
+              <line x1="150" y1="48" x2="150" y2="92"/>
+              <circle cx="150" cy="40" r="10"/>
+            </g>
+            <g stroke="var(--a-tree)" stroke-width="1.3" fill="none" opacity=".9">
+              <path d="M46 92 q-14 8 -22 18"/><path d="M46 92 q10 10 18 16"/>
+              <path d="M150 92 q-12 8 -20 16"/><path d="M150 92 q12 8 20 18"/>
+            </g>
+            <g fill="var(--a-tree)">
+              <circle cx="24" cy="112" r="2.4"/><circle cx="64" cy="110" r="2.4"/>
+              <circle cx="98" cy="118" r="2.4"/><circle cx="130" cy="110" r="2.4"/><circle cx="170" cy="112" r="2.4"/>
+            </g>
+            <g stroke="var(--a-tree)" stroke-width="1.1" stroke-dasharray="3 3">
+              <line x1="64" y1="110" x2="98" y2="118"/><line x1="98" y1="118" x2="130" y2="110"/>
+            </g>
+            <text x="86" y="136" font-family="Fraunces" font-size="18" font-style="italic" fill="var(--a-tree)">?</text>
+            <text x="30" y="150" font-family="Spline Sans Mono" font-size="8" fill="#7E8178">fungi: yes · "talking": unproven</text>
+          </svg>
+          <div class="moltag">
+            <span class="mn">Mycorrhizal fungi</span>
+            <span class="mf">root–fungus mutualism</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="block">
+          <div class="bk">How it works — what's true</div>
+          <p>Undisputed: <b>mycorrhizal fungi</b> thread through soil and fuse with tree roots in a genuine mutualism — the tree trades sugars for water and minerals like phosphorus. That part is rock-solid.</p>
+          <p>The popular "wood-wide web" goes further: that trees share carbon and send <b>warning signals</b> to their kin through these networks ("mother trees"). It's everywhere — books, TED talks, even <i>Avatar</i>.</p>
+        </div>
+        <div class="block">
+          <div class="bk">The catch — what's on trial</div>
+          <p>A 2023 review in <i>Nature Ecology &amp; Evolution</i> found the evidence for networks being widespread, boosting seedlings, or warning kin is thin or mixed — and <b>no</b> field study supports the warning-to-kin claim. Citations had drifted from the original data. Carbon may simply move through <b>soil</b>, not a fungal "web."</p>
+          <div class="bk" style="margin-top:.9rem">Crack these</div>
+          <ol class="qlist">
+            <li>What's the difference between "fungi connect roots" (true) and "trees talk through fungi" (unproven)?</li>
+            <li>How could carbon move between trees <i>without</i> a fungal network?</li>
+            <li>Why do appealing stories spread faster than careful ones?</li>
+          </ol>
+        </div>
+
+        <div class="teachback">
+          <div class="tbh">Teach it back — fill this before you present</div>
+          <div class="tbgrid">
+            <div class="field"><span class="fl">The wow claim</span><div class="line"></div></div>
+            <div class="field"><span class="fl">What's genuinely true</span><div class="line"></div></div>
+            <div class="field"><span class="fl">What the evidence won't support</span><div class="line"></div></div>
+            <div class="field"><span class="fl">The catch / a question for the class</span><div class="line"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="thread-tag">Thread 03 · hype vs evidence</span>
+        <div class="clip"><span class="cl">Go deeper</span>Watch Suzanne Simard's TED <a href="https://www.youtube.com/results?search_query=suzanne+simard+how+trees+talk+to+each+other+TED">"How trees talk to each other"</a> for the story — then weigh it against the 2023 critique</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- CAPTURE GRID -->
+  <section class="section grid-section" id="grid">
+    <div class="section-head"><span class="sk">For every student</span><h2>Listener capture grid</h2></div>
+    <p class="lede" style="font-size:.98rem;margin-bottom:1.3rem">Fill a row as each expert teaches. You'll need all six to spot the pattern at the end.</p>
+
+    <table class="gridcap">
+      <thead>
+        <tr>
+          <th style="width:18%">Card</th>
+          <th style="width:22%">Hero molecule / agent</th>
+          <th style="width:38%">The message or mechanism — what does it actually do?</th>
+          <th style="width:22%">Solid science or hype? Why?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="fillrow"><td class="cardname">01 The death pheromone<span>Ants</span></td><td></td><td></td><td></td></tr>
+        <tr class="fillrow"><td class="cardname">02 Banana alarm<span>Bees</span></td><td></td><td></td><td></td></tr>
+        <tr class="fillrow"><td class="cardname">03 The cry for help<span>Plants</span></td><td></td><td></td><td></td></tr>
+        <tr class="fillrow"><td class="cardname">04 The switch made of light<span>Vision · isomerism</span></td><td></td><td></td><td></td></tr>
+        <tr class="fillrow"><td class="cardname">05 The love molecule that wasn't<span>Humans</span></td><td></td><td></td><td></td></tr>
+        <tr class="fillrow"><td class="cardname">06 A story on trial<span>Trees</span></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="pattern-box">
+      <div class="pl">The big pattern — across all six, what is the relationship between a molecule's structure and what it means or does?</div>
+      <div class="pline"></div>
+      <div class="pline"></div>
+    </div>
+    <div class="pattern-box" style="border-left-color:var(--a-human)">
+      <div class="pl">Back to the big question — is life just chemistry talking to itself? Take a side and give one reason.</div>
+      <div class="pline"></div>
+      <div class="pline"></div>
+    </div>
+  </section>
+
+  <footer>
+    The Chemical Language of Life · A Level Biology opening lesson · Print double-sided; one card per expert group, one grid per student.
+  </footer>
+</div>
+</body>
+</html>
